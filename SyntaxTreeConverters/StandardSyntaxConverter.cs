@@ -87,6 +87,11 @@ namespace Languages.Pascal.Frontend.Converters
             MarkMethodHasYieldAndCheckSomeErrorsVisitor.New.ProcessNode(root);
             ProcessYieldCapturedVarsVisitor.Create(generatedNamesManager).ProcessNode(root);
 
+
+            // async/await
+            MarkMethodHasAwaitAndCheckSomeErrorsVisitor.New.ProcessNode(root);
+            ProcessAsyncCapturedVarsVisitor.Create(generatedNamesManager).ProcessNode(root);
+
             CacheFunctionVisitor.Create(generatedNamesManager).ProcessNode(root);
 
             ToExprVisitor.New.ProcessNode(root);

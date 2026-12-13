@@ -5606,10 +5606,19 @@ namespace PascalABCCompiler.TreeConverter
             }
         }
 
+
+        private static bool IsTaskLike(System.Type t)
+        {
+            if (t == null) return false;
+            if (t == typeof(System.Threading.Tasks.Task)) return true;
+            if (t.IsGenericType &&
+                t.GetGenericTypeDefinition() == typeof(System.Threading.Tasks.Task<>)) return true;
+            return false;
+        }
         internal void visit_method_call(SyntaxTree.method_call _method_call)
         {
             // frninja 01/03/16 - for iterator capturing (yield)
-             if (_method_call.dereferencing_value is yield_unknown_ident)
+            if (_method_call.dereferencing_value is yield_unknown_ident)
             {
                 var nodeToVisit = new method_call(ProcessUnknownIdent(_method_call.dereferencing_value as yield_unknown_ident), _method_call.parameters);
                 visit(nodeToVisit);
@@ -22683,5 +22692,16 @@ namespace PascalABCCompiler.TreeConverter
         {
 
         }
-    }
+
+
+
+		// 8/11/26 Ткаченко М.
+		public override void visit(SyntaxTree.await_unknown_expr_type _unk)
+		{
+			// превращаем в semantic_type_node(auto_type) с привязкой к исходному await_expr,
+			// чтобы auto_type-механизм знал, из какого выражения выводить тип
+			var t = new semantic_type_node(new auto_type(get_location(_unk)));
+			t.visit(this);
+		}
+	}
 }

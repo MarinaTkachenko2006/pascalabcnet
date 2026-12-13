@@ -7418,6 +7418,48 @@ namespace PascalABCCompiler.SyntaxTree
 			}
 		}
 
+
+		public void visit(await_expr _await_expr)
+		{
+			bw.Write((Int16)270);
+			write_await_expr(_await_expr);
+		}
+
+		public void write_await_expr(await_expr _await_expr)
+		{
+			write_addressed_value(_await_expr);
+			if (_await_expr._subnode == null)
+			{
+				bw.Write((byte)0);
+			}
+			else
+			{
+				bw.Write((byte)1);
+				_await_expr._subnode.visit(this);
+			}
+		}
+
+
+		public void visit(await_unknown_expr_type _await_unknown_expr_type)
+		{
+			bw.Write((Int16)271);
+			write_await_unknown_expr_type(_await_unknown_expr_type);
+		}
+
+		public void write_await_unknown_expr_type(await_unknown_expr_type _await_unknown_expr_type)
+		{
+			write_type_definition(_await_unknown_expr_type);
+			if (_await_unknown_expr_type.expr == null)
+			{
+				bw.Write((byte)0);
+			}
+			else
+			{
+				bw.Write((byte)1);
+				_await_unknown_expr_type.expr.visit(this);
+			}
+		}
+
 	}
 
 

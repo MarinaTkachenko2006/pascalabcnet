@@ -1137,7 +1137,8 @@ namespace PascalABCCompiler.SyntaxTree
 		///</summary>
 		///<param name="_semantic_check">Node to visit</param>
 		///<returns> Return value is void </returns>
-		void visit(semantic_check _semantic_check);
+		void visit(semantic_check _
+		);
 		///<summary>
 		///Method to visit lambda_inferred_type.
 		///</summary>
@@ -1624,6 +1625,18 @@ namespace PascalABCCompiler.SyntaxTree
 		///<param name="_return_statement">Node to visit</param>
 		///<returns> Return value is void </returns>
 		void visit(return_statement _return_statement);
+		///<summary>
+		///Method to visit await_expr.
+		///</summary>
+		///<param name="_await_expr">Node to visit</param>
+		///<returns> Return value is void </returns>
+		void visit(await_expr _await_expr);
+		///<summary>
+		///Method to visit await_unknown_expr_type.
+		///</summary>
+		///<param name="_await_unknown_expr_type">Node to visit</param>
+		///<returns> Return value is void </returns>
+		void visit(await_unknown_expr_type _await_unknown_expr_type);
 	}
 
 

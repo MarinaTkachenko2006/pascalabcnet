@@ -2107,4 +2107,5 @@ namespace PascalABCCompiler.SyntaxTree
     {
         public bool visit_var = true;
     }
+
 }

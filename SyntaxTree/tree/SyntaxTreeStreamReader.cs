@@ -560,6 +560,10 @@ namespace PascalABCCompiler.SyntaxTree
 					return new from_import_statement();
 				case 269:
 					return new return_statement();
+				case 270:
+					return new await_expr();
+				case 271:
+					return new await_unknown_expr_type();
 			}
 			return null;
 		}
@@ -4700,6 +4704,30 @@ namespace PascalABCCompiler.SyntaxTree
 		{
 			read_statement(_return_statement);
 			_return_statement.expr = _read_node() as expression;
+		}
+
+
+		public void visit(await_expr _await_expr)
+		{
+			read_await_expr(_await_expr);
+		}
+
+		public void read_await_expr(await_expr _await_expr)
+		{
+			read_addressed_value(_await_expr);
+			_await_expr._subnode = _read_node() as expression;
+		}
+
+
+		public void visit(await_unknown_expr_type _await_unknown_expr_type)
+		{
+			read_await_unknown_expr_type(_await_unknown_expr_type);
+		}
+
+		public void read_await_unknown_expr_type(await_unknown_expr_type _await_unknown_expr_type)
+		{
+			read_type_definition(_await_unknown_expr_type);
+			_await_unknown_expr_type.expr = _read_node() as expression;
 		}
 
 	}

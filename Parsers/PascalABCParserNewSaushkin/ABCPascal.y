@@ -187,6 +187,7 @@
 %type <ob> pattern_out_param_list pattern_out_param_list_optional_var collection_pattern_expr_list tuple_pattern_item_list const_pattern_expr_list
 %type <stn> var_with_init_for_expr_with_let var_with_init_for_expr_with_let_list
 %type <id> index_or_nothing
+%type <ex> await_expression
 
 %%
 
@@ -2949,7 +2950,7 @@ proc_call
     : var_reference                                    
         { 
 			$$ = new procedure_call($1 as addressed_value, $1 is ident, @$); 
-		}
+	}
 	/*| pascal_set_const tkPoint identifier_keyword_operatorname  
         {
         	var abcd = new dot_node($1 as addressed_value, $3 as addressed_value, @$); 
@@ -3353,6 +3354,9 @@ expr_as_stmt
 allowable_expr_as_stmt
     : new_expr
 		{ $$ = $1; }
+	| await_expression
+		{ $$ = $1; }
+
     ;
 
 expr_with_func_decl_lambda
@@ -4212,7 +4216,10 @@ factor_without_unary_op
 		{ $$ = $1; }
 	;
 	
-	
+await_expression
+    : tkAwait factor
+        { $$ = new await_expr($2, @$); }
+    ;	
 
 factor        
     : tkNil                     
@@ -4224,6 +4231,8 @@ factor
 		{ $$ = $1; }
     | default_expr
 		{ $$ = $1; }
+    | await_expression
+        	{ $$ = $1; }
     /*| pascal_set_const     
         { 
 			$$ = $1;

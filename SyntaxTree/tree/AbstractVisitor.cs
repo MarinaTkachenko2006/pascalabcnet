@@ -1357,6 +1357,16 @@ namespace PascalABCCompiler.SyntaxTree
 		{
 			DefaultVisit(_return_statement);
 		}
+
+		public virtual void visit(await_expr _await_expr)
+		{
+			DefaultVisit(_await_expr);
+		}
+
+		public virtual void visit(await_unknown_expr_type _await_unknown_expr_type)
+		{
+			DefaultVisit(_await_unknown_expr_type);
+		}
 	}
 
 
